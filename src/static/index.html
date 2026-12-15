@@ -12,11 +12,26 @@
     />
   </head>
   <body>
-    <div class="announcement-banner" role="note">
-      <span aria-hidden="true">📢</span>
-      Activity registration is open until the end of the month. Don't lose your spot!
-    </div>    
+    <!-- Active announcements are loaded from the API and rendered here -->
+    <section
+      id="announcement-banners"
+      class="announcement-banners hidden"
+      aria-label="Announcements"
+      aria-live="polite"
+    ></section>
+
     <header>
+      <div id="header-actions">
+        <button
+          id="announcements-button"
+          class="icon-button hidden"
+          aria-haspopup="dialog"
+          aria-controls="announcements-modal"
+        >
+          <span class="user-icon" aria-hidden="true">📢</span>
+          <span>Announcements</span>
+        </button>
+      </div>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
       <div id="user-controls">
@@ -138,6 +153,85 @@
       </div>
     </div>
 
+    <!-- Announcements Modal (teacher-only management) -->
+    <div id="announcements-modal" class="modal hidden">
+      <div
+        class="modal-content announcements-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="announcements-title"
+      >
+        <div class="dialog-header">
+          <h3 id="announcements-title">Announcements</h3>
+          <button
+            type="button"
+            class="dialog-close close-announcements-modal"
+            aria-label="Close announcements"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div id="announcements-message" class="hidden message"></div>
+
+        <!-- List view -->
+        <div id="announcements-list-view">
+          <div class="dialog-toolbar">
+            <p class="dialog-hint">
+              Active announcements appear in the banner at the top of the page.
+            </p>
+            <button type="button" id="new-announcement-button" class="primary-button">
+              + New announcement
+            </button>
+          </div>
+          <div id="announcements-list" class="announcements-list" aria-live="polite"></div>
+        </div>
+
+        <!-- Create / edit form view -->
+        <div id="announcement-form-view" class="hidden">
+          <h4 id="announcement-form-title" class="form-title">New announcement</h4>
+          <form id="announcement-form" novalidate>
+            <input type="hidden" id="announcement-id" />
+            <div class="form-group">
+              <label for="announcement-message">Message</label>
+              <textarea
+                id="announcement-message"
+                rows="3"
+                maxlength="280"
+                required
+                placeholder="What would you like students to know?"
+              ></textarea>
+              <div id="announcement-char-count" class="char-count">0/280</div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="announcement-start">
+                  Start date <span class="optional">(optional)</span>
+                </label>
+                <input type="date" id="announcement-start" />
+              </div>
+              <div class="form-group">
+                <label for="announcement-expiration">Expires on</label>
+                <input type="date" id="announcement-expiration" required />
+              </div>
+            </div>
+            <p class="form-hint">
+              Leave the start date empty to show the announcement right away.
+            </p>
+            <div class="form-actions">
+              <button type="button" id="cancel-announcement-button" class="secondary-button">
+                Cancel
+              </button>
+              <button type="submit" id="save-announcement-button" class="primary-button">
+                Save announcement
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
     <script src="app.js"></script>
+
   </body>
 </html>
